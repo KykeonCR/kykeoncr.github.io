@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kykeon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html,body{margin:0} img{max-width:100%} [hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: one calm column; the hero is a dark Eleusinian band with the original recipe from the Homeric Hymn. Palette: underworld steel blue + Persephone's pomegranate. */
+:root{
+  --paper:#EEF0F3; --surface:#F9FAFB; --ink:#151821; --muted:#565D6C; --line:#D5DAE1;
+  --metal:#2F4B73; --pom:#A62841; --pom-soft:#F4DCE1; --metal-soft:#DEE5EF;
+  --f-display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#101219; --surface:#171A23; --ink:#E9ECF2; --muted:#9AA2B2; --line:#2A2F3C;
+  --metal:#9DB6DC; --pom:#EE7C92; --pom-soft:#3A1A22; --metal-soft:#1E2738; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101219; --surface:#171A23; --ink:#E9ECF2; --muted:#9AA2B2; --line:#2A2F3C;
+  --metal:#9DB6DC; --pom:#EE7C92; --pom-soft:#3A1A22; --metal-soft:#1E2738; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:1.125rem; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px; margin:0 auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--pom); outline-offset:3px; border-radius:2px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; line-height:1.05}
+.mono{font-family:var(--f-mono); font-size:.78rem; letter-spacing:.02em}
+.label{font-family:var(--f-mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+
+header{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; padding-block:22px; border-bottom:1px solid var(--line)}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--f-display); font-weight:800; font-size:1.3rem; letter-spacing:-.02em}
+.mini{width:34px; height:34px; border:1.5px solid var(--metal); border-radius:50%; display:grid; place-items:center; font-family:var(--f-body); font-style:italic; font-weight:500; font-size:1.3rem; color:var(--metal); position:relative}
+nav{display:flex; flex-wrap:wrap; gap:6px 20px; font-family:var(--f-display); font-size:.95rem}
+nav a{text-decoration:none; color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.hero{margin-top:28px; background:#0E0C14; color:#E8E2D6; border-radius:8px; padding-block:clamp(40px,7vw,80px); padding-inline:clamp(20px,5vw,56px); display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(28px,5vw,56px); align-items:end; position:relative; overflow:hidden}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.hero::before{content:"κυκεών"; position:absolute; right:-.06em; top:-.2em; font-family:var(--f-body); font-style:italic; font-size:clamp(7rem,22vw,16rem); line-height:1; color:#E8E2D6; opacity:.05; pointer-events:none}
+.hero .label{color:#B7A98F}
+.hero-text{display:grid; gap:22px; min-width:0; position:relative}
+.hero h1{font-size:clamp(3rem, 9vw, 6.5rem); font-weight:800; letter-spacing:-.045em; color:#F4EFE6}
+.hero h1 span{color:#D9667C}
+.lede{font-size:clamp(1.15rem, 2.2vw, 1.4rem); max-width:38ch; margin:0; line-height:1.4; color:#D8D1C4}
+.hymn{margin:0; position:relative; display:grid; gap:14px; min-width:0}
+.hymn blockquote{margin:0; font-family:var(--f-body); font-style:italic; font-size:clamp(1.2rem,2.3vw,1.45rem); line-height:1.5; color:#F4EFE6; border-left:2px solid #D9667C; padding-left:20px}
+.hymn figcaption{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.06em; color:#B7A98F; padding-left:22px}
+.ingr{display:flex; flex-wrap:wrap; gap:8px; padding-left:22px}
+.ingr span{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid #4A4356; color:#D8D1C4; border-radius:999px; padding:4px 10px}
+.hero .btn{border-color:#E8E2D6; color:#E8E2D6}
+.hero .btn.primary{background:#E8E2D6; color:#0E0C14}
+.cta{display:flex; flex-wrap:wrap; gap:12px}
+.btn{font-family:var(--f-display); font-weight:600; font-size:1rem; text-decoration:none; padding:12px 20px; border-radius:999px; border:1.5px solid var(--metal); color:var(--metal)}
+.btn.primary{background:var(--metal); color:var(--paper)}
+
+section{padding-block:56px; border-top:1px solid var(--line)}
+.sec-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.9rem, 4vw, 2.6rem); font-weight:800; letter-spacing:-.03em}
+
+/* craving chart */
+.chart-wrap{display:grid; grid-template-columns:1fr minmax(0, 300px); gap:32px; align-items:center}
+@media (max-width:760px){.chart-wrap{grid-template-columns:1fr}}
+.chart{width:100%; height:auto; display:block}
+.chart .ax{stroke:var(--line); stroke-width:1}
+.chart .want{fill:none; stroke:var(--pom); stroke-width:3; stroke-linecap:round}
+.chart .like{fill:none; stroke:var(--metal); stroke-width:3; stroke-linecap:round; stroke-dasharray:2 7}
+.chart text{font-family:var(--f-mono); font-size:13px; fill:var(--muted)}
+.chart text.tw{fill:var(--pom); font-weight:500}
+.chart text.tl{fill:var(--metal); font-weight:500}
+.chart-note p{margin:0 0 12px; font-size:1.02rem}
+.chart-note .mono{color:var(--muted)}
+
+.topics{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); border-top:2px solid var(--ink)}
+.topic{padding:20px 20px 24px 0; display:grid; gap:10px; align-content:start}
+.topic + .topic{padding-left:20px; border-left:1px solid var(--line)}
+@media (max-width:820px){.topic + .topic{padding-left:0; border-left:0; border-top:1px solid var(--line)}}
+.topic h3{font-size:1.4rem; font-weight:600}
+.topic p{margin:0; color:var(--muted); font-size:1rem}
+.chip{justify-self:start; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px}
+.c-tus{background:var(--pom-soft); color:var(--pom)}
+.c-psi{background:var(--metal-soft); color:var(--metal)}
+.c-cer{color:var(--ink); border:1px solid var(--line)}
+
+.note{font-family:var(--f-mono); font-size:.72rem; color:var(--muted); border:1px dashed var(--line); padding:4px 10px; border-radius:4px}
+.articles{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:22px; display:grid; gap:12px; grid-template-rows:auto auto 1fr auto; min-width:0}
+.card h3{font-size:1.3rem; font-weight:600; letter-spacing:-.01em; line-height:1.15}
+.card p{margin:0; font-size:1rem; color:var(--muted)}
+.card .src{border-top:1px solid var(--line); padding-top:10px; color:var(--muted); overflow-wrap:anywhere}
+.card .src b{color:var(--ink); font-weight:500}
+
+dl.gloss{display:grid; grid-template-columns:minmax(140px, 220px) 1fr; margin:0}
+dl.gloss dt, dl.gloss dd{padding-block:16px; border-bottom:1px solid var(--line); margin:0}
+dl.gloss dt{font-family:var(--f-display); font-weight:600; font-size:1.1rem; padding-right:16px}
+dl.gloss dd{color:var(--muted); font-size:1.02rem; max-width:62ch}
+@media (max-width:620px){dl.gloss{grid-template-columns:1fr} dl.gloss dt{border-bottom:0; padding-bottom:2px} dl.gloss dd{padding-top:0}}
+
+.coll{display:grid; grid-template-columns:1.1fr 1fr; gap:40px}
+@media (max-width:820px){.coll{grid-template-columns:1fr}}
+.coll .intro{font-size:1.3rem; line-height:1.45; margin:0; max-width:36ch}
+.princ{display:grid; gap:18px; margin:0; padding:0; list-style:none}
+.princ li{display:grid; gap:2px}
+.princ strong{font-family:var(--f-display); font-weight:600; font-size:1.05rem}
+.princ span{color:var(--muted); font-size:1rem}
+.disc{margin-top:32px; background:var(--metal-soft); border-radius:6px; padding:16px 20px; font-size:.98rem}
+
+.feed{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; max-width:720px}
+@media (max-width:520px){.feed{gap:6px}}
+.post{aspect-ratio:1/1; max-width:100%; border-radius:4px; padding:clamp(10px,3vw,20px); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden}
+.post .t{font-family:var(--f-display); font-weight:800; font-size:clamp(.85rem, 2.6vw, 1.45rem); line-height:1.02; letter-spacing:-.02em}
+.post .m{font-family:var(--f-mono); font-size:clamp(.55rem,1.4vw,.7rem); opacity:.85}
+.p1{background:#2F4B73; color:#EEF0F3}
+.p2{background:#A62841; color:#F9FAFB}
+.p3{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.p3 .t{color:var(--metal)}
+
+footer{border-top:2px solid var(--ink); padding-block:28px 48px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; color:var(--muted); font-size:.95rem}
+
+/* group sections */
+.lines{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border-top:2px solid var(--ink)}
+@media (max-width:720px){.lines{grid-template-columns:1fr}}
+.line{padding:20px 24px 24px 0; display:grid; gap:8px; align-content:start; border-bottom:1px solid var(--line)}
+.line:nth-child(even){padding-left:24px; border-left:1px solid var(--line)}
+@media (max-width:720px){.line:nth-child(even){padding-left:0; border-left:0}}
+.line h3{font-size:1.3rem; font-weight:600}
+.line p{margin:0; color:var(--muted); font-size:1rem}
+.events{display:grid; gap:16px}
+.event{display:grid; grid-template-columns:120px 1fr; gap:20px; padding:22px; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.event.next{border:2px solid var(--pom)}
+@media (max-width:560px){.event{grid-template-columns:1fr; gap:10px}}
+.date{font-family:var(--f-display); line-height:1}
+.date b{display:block; font-size:2.6rem; font-weight:800; color:var(--pom); letter-spacing:-.03em}
+.date span{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.event h3{font-size:1.35rem; font-weight:600}
+.event-body{display:grid; gap:8px; min-width:0}
+.event-body p{margin:0; font-size:1rem; color:var(--muted)}
+.facts{display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--f-mono); font-size:.76rem; color:var(--ink)}
+.todo{font-family:var(--f-mono); font-size:.74rem; color:var(--pom); border:1px dashed var(--pom); border-radius:4px; padding:2px 8px; justify-self:start; text-decoration:none}
+.pubs{list-style:none; margin:0; padding:0; border-top:2px solid var(--ink)}
+.pubs li{display:grid; grid-template-columns:64px 1fr; gap:16px; padding-block:16px; border-bottom:1px solid var(--line)}
+.pubs .yr{font-family:var(--f-mono); font-size:.85rem; color:var(--muted); padding-top:3px}
+.pubs .ref{min-width:0; display:grid; gap:4px}
+.pubs .ti{font-family:var(--f-display); font-weight:600; font-size:1.08rem; line-height:1.25}
+.pubs .ti a{text-decoration-color:var(--line); text-underline-offset:3px}
+.pubs .ti a:hover{text-decoration-color:var(--pom)}
+.pubs .au{font-size:.98rem; color:var(--muted)}
+.people{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:0; border-top:1px solid var(--line); margin-top:36px}
+.person{padding:18px 18px 18px 0; display:grid; gap:4px; align-content:start}
+.person b{font-family:var(--f-display); font-weight:600; font-size:1.05rem}
+.person span{font-size:.95rem; color:var(--muted)}
+.person .mem{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em}
+
+/* 1/f underworld: fractal (pink-spectrum) noise, domain-warped, with mineral veins */
+.hero > canvas.void{position:absolute; inset:0; width:100%; height:100%; z-index:0; display:block}
+.hero::after{content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(100deg, rgba(14,12,20,.86) 0%, rgba(14,12,20,.55) 50%, rgba(14,12,20,.25) 100%); pointer-events:none}
+.hero::before{z-index:1}
+.hero-text, .hymn{z-index:1}
+.vein-band{margin-block:0; position:relative; border-radius:6px; overflow:hidden; background:#0E0C14; height:clamp(64px, 9vw, 96px)}
+.vein-band canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.vein-band.tall{height:auto}
+.vein-band .q{position:relative; z-index:1; display:grid; gap:14px; padding-block:clamp(40px,7vw,72px); padding-inline:clamp(20px,5vw,56px); max-width:760px; background:linear-gradient(90deg, rgba(14,12,20,.85), rgba(14,12,20,.35))}
+.vein-band .q .label{color:#B7A98F}
+.vein-band blockquote{margin:0; font-family:var(--f-body); font-style:italic; font-size:clamp(1.25rem,2.6vw,1.7rem); line-height:1.35; color:#F4EFE6; text-wrap:balance}
+.vein-band .q figcaption{position:static; font-family:var(--f-mono); font-size:.74rem; color:#B7A98F}
+.vein-band figcaption{position:absolute; left:16px; right:16px; bottom:10px; line-height:1.4; z-index:1; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; color:#CDBF9E; text-shadow:0 1px 6px #0E0C14}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#inicio" aria-label="Kykeon, inicio"><span class="mini" aria-hidden="true">κ</span>kykeon</a>
+    <nav aria-label="Secciones">
+      <a href="#investigacion">Investigación</a><a href="#actividades">Actividades</a><a href="#publicaciones">Publicaciones</a><a href="#papers">Papers comentados</a><a href="#grupo">El grupo</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="inicio">
+    <canvas class="void" data-seed="7" data-anim="1" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <div class="label">Grupo de investigación en psicodélicos · Costa Rica</div>
+      <h1>kykeon<span>.</span></h1>
+      <p class="lede">Durante casi dos mil años, quienes bebían el kykeon en Eleusis guardaron silencio sobre lo que vivían. Nosotros investigamos y contamos lo que la ciencia sabe hoy sobre los psicodélicos, el cerebro y las sustancias, y lo que todavía es misterio.</p>
+      <div class="cta">
+        <a class="btn primary" href="#actividades">Próxima actividad</a>
+        <a class="btn" href="#publicaciones">Publicaciones</a>
+      </div>
+    </div>
+    <figure class="hymn">
+      <blockquote>No quiso beber el vino rojo. Pidió que le dieran harina de cebada y agua, mezcladas con tierno poleo. Metanira preparó el kykeon y se lo ofreció a la diosa, como ella había pedido.</blockquote>
+      <figcaption>Himno homérico a Deméter, vv. 206–210</figcaption>
+      <div class="ingr" aria-label="Ingredientes"><span>Agua</span><span>Cebada</span><span>Poleo</span></div>
+    </figure>
+  </div>
+
+  <section id="investigacion">
+    <div class="sec-head"><h2>Líneas de investigación</h2><span class="label">Qué estudiamos</span></div>
+    <div class="lines">
+      <div class="line"><span class="chip c-cer">Conciencia</span><h3>Conciencia, chamanismo y etnopsicofarmacología</h3><p>Un puente entre psicofarmacología, antropología, religión y botánica: cómo actúan las sustancias que alteran la conciencia y cómo las culturas las han leído, del chamanismo precolombino a la esquizofrenia.</p></div>
+      <div class="line"><span class="chip c-psi">Evolución</span><h3>Psicodélicos y evolución humana</h3><p>La hipótesis de que el consumo ritual de plantas y hongos alucinógenos influyó en la evolución de la mente y la sociabilidad humanas, como versión contrastable de la idea de McKenna.</p></div>
+      <div class="line"><span class="chip c-cer">Arqueología</span><h3>Costa Rica precolombina</h3><p>Lo que dicen 46 artefactos del Museo Nacional y de los museos del Banco Central sobre el consumo ritual de tabaco, cohoba, <i>Amanita muscaria</i> y hongos <i>Psilocybe</i>.</p></div>
+      <div class="line"><span class="chip c-psi">Clínica</span><h3>Persona y ambiente</h3><p>Preparación, ambiente durante la sesión e integración: por qué el contexto, el <i>set and setting</i>, importa tanto en la terapia asistida con psicodélicos.</p></div>
+      <div class="line"><span class="chip c-tus">Sociedad</span><h3>Actitudes y uso en Costa Rica</h3><p>Cómo ve la población costarricense a los psicodélicos, con la adaptación del Cuestionario de Actitudes hacia los Psicodélicos (APQ), y cómo se usa la psilocibina fuera del laboratorio.</p></div>
+      <div class="line"><span class="chip c-tus">Biología</span><h3>Hongos psicoactivos</h3><p>Del hongo a la salud mental: biología, metabolómica, neurociencias y psiquiatría en el proyecto UCREA de la Universidad de Costa Rica.</p></div>
+    </div></section>
+
+  <figure class="vein-band" aria-hidden="true"><canvas data-seed="23"></canvas><figcaption>«El otro nombre de Hades era Plutón, que en griego significa riqueza» · Arianna Stassinopoulos, citada por Jean Shinoda Bolen</figcaption></figure>
+
+  <section id="actividades">
+    <div class="sec-head"><h2>Actividades</h2><span class="label">Encuentros abiertos</span></div>
+    <div class="events">
+      <article class="event next">
+        <div class="date"><b>5</b><span>dic · sábado</span></div>
+        <div class="event-body">
+          <span class="label" style="color:var(--pom)">Próximo · curso presencial</span>
+          <h3>Plantas de poder: un recorrido por sus usos y propiedades</h3>
+          <p>Un encuentro entre etnobotánica, antropología, farmacología y ciencia psicodélica dentro de un jardín botánico. Charla introductoria, recorrido guiado, desayuno y charla sobre ciencia psicodélica actual, con José Manuel Rodríguez Arce y Daniel Arroyo Zúñiga.</p>
+          <div class="facts"><span>8 a. m. a 12 md</span><span>Jardín Botánico El Arca, Santa Bárbara de Heredia</span><span>₡30.000</span><span>Cupo: 40</span></div>
+          <p class="mono">Inscripciones hasta el jueves 3 de diciembre · WhatsApp 8841-8283 · sociis.plantae@gmail.com</p>
+        </div>
+      </article>
+      <article class="event">
+        <div class="date"><b>1–7</b><span>nov · 2026</span></div>
+        <div class="event-body">
+          <span class="label">Pasado · visita académica</span>
+          <h3>Visita de Christopher Timmermann</h3>
+          <p>El neurocientífico Christopher Timmermann, codirector del Centre for Consciousness Research de University College London, visitó la Universidad de Costa Rica. Impartió el taller “Neurofenomenología y EEG” sobre cómo usar la experiencia en primera persona para orientar el análisis de la actividad cerebral.</p>
+          <div class="facts"><span>Centro de Investigación en Neurociencias, UCR</span><span>Con el IIP y el proyecto UCREA</span><span>Taller: 2, 3 y 5 de noviembre</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="publicaciones">
+    <div class="sec-head"><h2>Publicaciones</h2><span class="label">Trabajos del grupo y sus antecedentes</span></div>
+    <ul class="pubs">
+      <li><span class="yr">2026</span><div class="ref"><span class="ti"><a href="https://revistavertex.com.ar/ojs/index.php/vertex/article/view/978">Persona y ambiente: una revisión narrativa sobre la importancia del contexto en la terapia asistida con psicodélicos</a></span><span class="au">Arroyo-Zúñiga, D., Calvo-Molina, J. y Rodríguez-Arce, J. M. · Vertex Revista Argentina de Psiquiatría, 37(171), 59–71</span></div></li>
+      <li><span class="yr">2026</span><div class="ref"><span class="ti">Psychometric validation of the Attitudes on Psychedelics Questionnaire (APQ) in a Costa Rican sample</span><span class="au">Arroyo Zúñiga, D., Žuljević, M. F., Vindas Sánchez, K. y Brenes, J. C. · Manuscrito en revisión</span></div></li>
+      <li><span class="yr">2026</span><div class="ref"><span class="ti">Naturalistic high-dose psilocybin use in Costa Rica: an exploratory survey</span><span class="au">Arroyo Zúñiga, D. et al. · Manuscrito en revisión</span></div></li>
+      <li><span class="yr">2021</span><div class="ref"><span class="ti"><a href="https://doi.org/10.3389/fpsyg.2021.729425">Psychedelics, sociality, and human evolution</a></span><span class="au">Rodríguez Arce, J. M. y Winkelman, M. J. · Frontiers in Psychology, 12</span></div></li>
+      <li><span class="yr">2019</span><div class="ref"><span class="ti"><a href="https://knowledge-mapping.heig-vd.ch/view/318">Ritual consumption of psychoactive fungi and plants in ancestral Costa Rica</a></span><span class="au">Rodríguez Arce, J. M. y Arce Cerdas, M. A. · pp. 179–197</span></div></li>
+      <li><span class="yr">2012</span><div class="ref"><span class="ti"><a href="https://dialnet.unirioja.es/descarga/articulo/4796320.pdf">Las plantas y los hongos alucinógenos: reflexiones preliminares sobre su rol en la evolución humana</a></span><span class="au">Rodríguez Arce, J. M. y Quirce Balma, C. M. · Revista Reflexiones, 91(2), 9–32</span></div></li>
+      <li><span class="yr">2011</span><div class="ref"><span class="ti">El modelo del arriba y del debajo de la conciencia: análisis etnopsicofarmacológico del uso de plantas enteogénicas</span><span class="au">Quirce Balma, C. M. · Revista Reflexiones, 90(1), 195–214</span></div></li>
+      <li><span class="yr">2010</span><div class="ref"><span class="ti"><a href="https://doi.org/10.22544/rcps.v29i43.01">El chamanismo y las drogas enteogénicas/alucinatorias del mundo precolombino</a></span><span class="au">Quirce Balma, C. M. · Revista Costarricense de Psicología, 29(43), 1–15</span></div></li>
+      <li><span class="yr">2010</span><div class="ref"><span class="ti"><a href="https://hdl.handle.net/10669/614">Los alucinógenos: su historia, antropología, química y farmacología</a></span><span class="au">Quirce Balma, C. M., Badilla, B., Badilla, S., Martínez Herrera, M. y Rodríguez Arce, J. M. · Psicogente, 13(23), 174–192</span></div></li>
+      <li><span class="yr">2009</span><div class="ref"><span class="ti"><a href="https://www.redalyc.org/articulo.oa?id=476748706007">Los alucinógenos y los teoremas de “gating” en la acción psicofarmacológica alucinatoria y en la esquizofrenia</a></span><span class="au">Quirce Balma, C. M. y Maickel, R. P. · Revista Costarricense de Psicología, 28(41–42), 85–99</span></div></li>
+      <li><span class="yr">s. f.</span><div class="ref"><span class="ti"><a href="https://inif.ucr.ac.cr/wp-content/uploads/2022/05/Vol.%20XIV/No.%2038/Estados%20alterados%20de%20conciencia.pdf">Estados alterados de conciencia</a></span><span class="au">Quirce Balma, C. M. · INIF-UCR, vol. XIV, n.º 38</span></div></li>
+      <li><span class="yr">Blog</span><div class="ref"><span class="ti"><a href="https://ucr.academia.edu/Jos%C3%A9ManuelRodr%C3%ADguezArce">Textos de José Manuel Rodríguez Arce en Academia.edu</a></span><span class="au">Ensayos y artículos de divulgación</span></div></li>
+    </ul>
+  </section>
+
+  <section id="papers">
+    <div class="sec-head"><h2>Papers comentados</h2><span class="note">Divulgación de investigación externa · ejemplos</span></div>
+    <div class="articles">
+      <article class="card">
+        <span class="chip c-tus">TUS</span>
+        <h3>Once criterios: cómo se diagnostica el trastorno por uso de sustancias</h3>
+        <p>El DSM-5 lista 11 criterios. Con 2 o 3 se habla de un trastorno leve, con 4 o 5 moderado y con 6 o más grave. Es un espectro, no una etiqueta de sí o no.</p>
+        <div class="src mono">Lectura 4 min · <b>Fuente:</b> APA, DSM-5 (2013)</div>
+      </article>
+      <article class="card">
+        <span class="chip c-psi">Psicodélicos</span>
+        <h3>Psilocibina y alcohol: qué encontró el ensayo de 2022</h3>
+        <p>En un ensayo aleatorizado, la psilocibina junto con psicoterapia redujo los días de consumo intenso frente a placebo activo. Te explicamos el diseño y sus límites.</p>
+        <div class="src mono">Lectura 6 min · <b>Fuente:</b> Bogenschutz et al., JAMA Psychiatry (2022)</div>
+      </article>
+      <article class="card">
+        <span class="chip c-cer">Cerebro</span>
+        <h3>La dopamina no es la molécula del placer</h3>
+        <p>Desear y disfrutar dependen de sistemas distintos. Esa diferencia ayuda a entender por qué el deseo puede crecer aunque el disfrute disminuya.</p>
+        <div class="src mono">Lectura 5 min · <b>Fuente:</b> Berridge &amp; Robinson, Am Psychol (2016)</div>
+      </article>
+      <article class="card">
+        <span class="chip c-psi">Psicodélicos</span>
+        <h3>¿Los psicodélicos hacen crecer neuronas?</h3>
+        <p>En cultivos y en animales, varios psicodélicos aumentan las ramificaciones y sinapsis de las neuronas. Qué significa eso y qué no podemos concluir todavía en humanos.</p>
+        <div class="src mono">Lectura 5 min · <b>Fuente:</b> Ly et al., Cell Reports (2018)</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="glosario">
+    <div class="sec-head"><h2>Glosario</h2><span class="label">Palabras que usamos mucho</span></div>
+    <dl class="gloss">
+      <dt>Kykeon</dt><dd>Bebida ritual de los Misterios de Eleusis, el culto a Deméter y Perséfone. Su nombre viene del griego “mezclar”. Para nosotros es eso: química, mito y cerebro en el mismo vaso.</dd>
+      <dt>Cornezuelo</dt><dd>El hongo <i>Claviceps purpurea</i>, que crece en cereales. De sus alcaloides Albert Hofmann sintetizó el LSD en 1938. Wasson, Hofmann y Ruck propusieron en 1978 que estaba en el kykeon; la hipótesis sigue en debate.</dd>
+            <dt>Receptor 5-HT2A</dt><dd>Receptor de serotonina en la corteza. La psilocibina y el LSD actúan principalmente a través de él.</dd>
+      <dt>Reducción de daños</dt><dd>Estrategias que buscan disminuir los riesgos del consumo para quien consume, sin exigir la abstinencia como condición.</dd>
+    </dl>
+  </section>
+
+  <section id="grupo">
+    <div class="sec-head"><h2>El grupo</h2><span class="label">Con fuentes, sin promesas</span></div>
+    <div class="coll">
+      <p class="intro">Kykeon reúne a personas de la psicología, la antropología y la farmacología que estudian los psicodélicos en Costa Rica. Cada cosa que publicamos enlaza el estudio del que sale.</p>
+      <ul class="princ">
+        <li><strong>Evidencia primero</strong><span>Citamos la fuente original, con año y revista.</span></li>
+        <li><strong>Lenguaje sin estigma</strong><span>Decimos “persona que usa sustancias”, no “adicto”.</span></li>
+        <li><strong>Reducción de daños</strong><span>Informar ayuda más que asustar.</span></li>
+        <li><strong>Sin promesas</strong><span>Separamos lo que está probado de lo que todavía es prometedor.</span></li>
+      </ul>
+    </div>
+    <div class="people" aria-label="Integrantes">
+      <div class="person"><span class="mem">Antecedente · 1942–2012</span><b>Carlos Manuel Quirce Balma</b><span>Pionero de la psicología científica y las neurociencias en Costa Rica. Estudió los alucinógenos desde la psicofarmacología, el chamanismo y la conciencia.</span></div>
+      <div class="person"><span class="mem">Integrante</span><b>José Manuel Rodríguez Arce</b><span>Psicodélicos y evolución humana; consumo ritual en la Costa Rica precolombina.</span></div>
+      <div class="person"><span class="mem">Integrante</span><b>Daniel Arroyo Zúñiga</b><span>Actitudes hacia los psicodélicos, uso de psilocibina y contexto en la terapia asistida.</span></div>
+    </div>
+    <p class="disc">Esto es divulgación, no consejo médico. Si necesitas apoyo en Costa Rica, el IAFA (Instituto sobre Alcoholismo y Farmacodependencia) ofrece atención gratuita.</p>
+  </section>
+
+  <section id="instagram">
+    <div class="sec-head"><h2>En Instagram</h2><span class="mono" style="color:var(--muted)">@kykeon.ciencia · usuario por confirmar</span></div>
+    <div class="feed" aria-label="Ejemplo de publicaciones">
+      <div class="post p1"><span class="m">TUS · 1/8</span><span class="t">11 criterios. Un espectro.</span></div>
+      <div class="post p2"><span class="m">Cerebro · 1/6</span><span class="t">Querer no es disfrutar.</span></div>
+      <div class="post p3"><span class="m">Glosario · κυκεών</span><span class="t">¿Qué bebían en Eleusis?</span></div>
+    </div>
+  </section>
+
+  <figure class="vein-band tall"><canvas data-seed="51" aria-hidden="true"></canvas>
+    <div class="q">
+      <span class="label">Aidoneo, el invisible</span>
+      <blockquote>«El reino de Hades es el inconsciente, tanto personal como colectivo.»</blockquote>
+      <blockquote>«Tal como se dijo de los iniciados en los misterios de Eleusis, uno ya no teme a la muerte.»</blockquote>
+      <figcaption>Jean Shinoda Bolen, <i>Los dioses de cada hombre</i></figcaption>
+    </div>
+  </figure>
+
+  <footer>
+    <span>kykeon · grupo de investigación en psicodélicos</span>
+    <span class="mono">Hecho en Costa Rica · Textos CC BY-NC</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Value noise summed in octaves with amplitude halving as frequency doubles: a 1/f-type (fractal) spectrum.
+  function makeNoise(seed){
+    var P=new Uint8Array(512), i, j, t, r=seed*9301+49297;
+    for(i=0;i<256;i++)P[i]=i;
+    for(i=255;i>0;i--){r=(r*9301+49297)%233280; j=Math.floor(r/233280*(i+1)); t=P[i];P[i]=P[j];P[j]=t}
+    for(i=0;i<256;i++)P[i+256]=P[i];
+    var V=new Float32Array(256); for(i=0;i<256;i++){r=(r*9301+49297)%233280; V[i]=r/233280}
+    function n(x,y){
+      var xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi; xi&=255; yi&=255;
+      var u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+      var a=V[P[P[xi]+yi]], b=V[P[P[xi+1]+yi]], c=V[P[P[xi]+yi+1]], d=V[P[P[xi+1]+yi+1]];
+      return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
+    }
+    return function fbm(x,y){var s=0,a=.5,f=1;for(var o=0;o<5;o++){s+=a*n(x*f,y*f);f*=2.03;a*=.5}return s/.97};
+  }
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setup(cv){
+    var fbm=makeNoise(+cv.dataset.seed||1), ctx=cv.getContext('2d'), W, H, img, anim=cv.dataset.anim&&!reduce, scale;
+    function size(){
+      var r=cv.getBoundingClientRect(); if(!r.width)return false;
+      W=Math.max(80,Math.min(220,Math.round(r.width/5))); H=Math.max(12,Math.round(W*r.height/r.width));
+      cv.width=W; cv.height=H; img=ctx.createImageData(W,H); scale=3.2/W*(r.width/600>1?1:600/r.width*.6+.4); return true;
+    }
+    function draw(t){
+      var d=img.data, k=0, s=3.2/W;
+      for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+        var px=x*s, py=y*s*1.0;
+        var qx=fbm(px+t*.03,py), qy=fbm(px+5.2,py+1.3-t*.02);
+        var rx=fbm(px+3*qx+1.7,py+3*qy+9.2), ry=fbm(px+3*qx+8.3,py+3*qy+2.8+t*.015);
+        var v=fbm(px+2.5*rx,py+2.5*ry);
+        var ridge=1-Math.abs(2*rx-1); var vein=Math.pow(ridge,22)*.85;
+        var glint=Math.pow(1-Math.abs(2*ry-1),44);
+        var base=Math.pow(v,3)*.38;
+        // void: near-black violet; veins: old gold; glints: garnet
+        d[k++]=14+base*70+vein*190+glint*120;
+        d[k++]=12+base*55+vein*150+glint*30;
+        d[k++]=20+base*95+vein*80+glint*55;
+        d[k++]=255;
+      }
+      ctx.putImageData(img,0,0);
+    }
+    if(!size())return;
+    var t0=performance.now(); draw(0);
+    if(anim){
+      var last=0, on=true;
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(cv);
+      (function loop(now){ if(on&&now-last>90){last=now; draw((now-t0)/1000)} requestAnimationFrame(loop) })(t0);
+    }
+    var rt; addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){if(size())draw((performance.now()-t0)/1000)},200)});
+  }
+  document.querySelectorAll('canvas.void, .vein-band canvas').forEach(setup);
+})();
+</script>
+
+</body>
+</html>
